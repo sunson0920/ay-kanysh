@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AY KANYSH ($AYKANYSH) | CZ's other dog</title>
+<meta name="description" content="$AYKANYSH is a community memecoin for Ay Kanysh — the rare Kyrgyz Taigan gifted to CZ. Everyone knows Broccoli. Meet the other dog.">
+<meta name="theme-color" content="#FEC803">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AY KANYSH ($AYKANYSH)">
+<meta property="og:description" content="CZ's other dog. A rare Kyrgyz Taigan. Moon queen energy. Community memecoin — not affiliated with CZ, Japarov or Binance.">
+<meta property="og:image" content="og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og.jpg">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="dog.webp" as="image">
+<style>
+@font-face{font-family:Anton;src:url(anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;src:url(archivo-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(archivo-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Archivo;src:url(archivo-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:SpaceMono;src:url(spacemono-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --y:#FEC803; --y2:#FCD535; --gold:#F0B90B; --cream:#FBDDB7; --ink:#140c00; --ink2:#2a1a00;
+  --mut:#6b4e10; --white:#fffdf5; --black:#0a0700; --card:#fff8e0;
+  --D:Anton,Impact,"Arial Narrow",sans-serif; --B:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif; --M:SpaceMono,ui-monospace,Menlo,monospace;
+  --pad:clamp(16px,4.5vw,56px); --max:1180px;
+  --sh:5px 5px 0 var(--ink); --sh2:3px 3px 0 var(--ink);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:78px}
+body{background:var(--y);color:var(--ink);font:400 17px/1.6 var(--B);overflow-x:hidden}
+html,body{max-width:100vw}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+section,footer{position:relative}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* progress */
+.prog{position:fixed;top:0;left:0;right:0;height:5px;z-index:90;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.prog::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--gold),#fff,#FCD535);transform:scaleX(var(--p,0));transform-origin:0 50%}
+
+/* type */
+.boom{font-family:var(--D);font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:.01em;
+  color:var(--cream);-webkit-text-stroke:.055em var(--ink);paint-order:stroke fill;text-shadow:.06em .07em 0 var(--ink)}
+.boom.ink{color:var(--ink);-webkit-text-stroke:0;text-shadow:none}
+.boom.gold{color:var(--gold)}
+.kick{font:700 12px/1 var(--M);letter-spacing:.16em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:8px;font:700 11px/1 var(--M);letter-spacing:.12em;text-transform:uppercase;
+  padding:8px 12px;background:var(--ink);color:var(--y);border:2.5px solid var(--ink);border-radius:999px;transform:rotate(-2deg)}
+.pill.light{background:var(--cream);color:var(--ink)}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;
+  font:400 20px/1 var(--D);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;white-space:nowrap;
+  background:var(--ink);color:var(--y);border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 rgba(0,0,0,.25);
+  transition:transform .14s cubic-bezier(.3,1.6,.5,1),box-shadow .14s}
+.btn:hover{transform:translate(-2px,-3px) rotate(-1deg) scale(1.03);box-shadow:8px 9px 0 rgba(0,0,0,.28)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(0,0,0,.2)}
+.btn.y{background:var(--y2);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.btn.y:hover{box-shadow:8px 9px 0 var(--ink)}
+.btn.cream{background:var(--cream);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.btn.sm{min-height:42px;padding:0 14px;font-size:16px;border-radius:12px;box-shadow:3px 3px 0 var(--ink)}
+.btn .chip{font:700 10px/1 var(--M);letter-spacing:.08em;background:var(--y);color:var(--ink);padding:5px 7px;border-radius:6px}
+.btn.is-soon{cursor:not-allowed;filter:saturate(.75)}
+.btn.is-soon .chip{background:#c0392b;color:#fff}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-6px) rotate(-2deg)}40%,80%{transform:translateX(6px) rotate(2deg)}}
+
+/* CA */
+.ca{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:52px;padding:6px 6px 6px 14px;
+  background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink)}
+.ca small{font:700 11px/1 var(--M);background:var(--ink);color:var(--y);padding:5px 7px;border-radius:6px}
+.ca code{font:700 14px/1 var(--M);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ca .cp{font:400 15px/1 var(--D);letter-spacing:.08em;background:var(--y);border:2.5px solid var(--ink);border-radius:10px;padding:9px 12px}
+.ca.soon code{color:#b33}
+
+/* nav */
+.bar{position:fixed;top:5px;left:0;right:0;z-index:80;background:rgba(254,200,3,.94);backdrop-filter:blur(10px);border-bottom:3px solid var(--ink)}
+.bar .in{display:flex;align-items:center;gap:10px;height:64px;max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);box-shadow:2px 2px 0 var(--ink);background:var(--y);transition:transform .5s}
+.brand:hover img{transform:rotate(-20deg) scale(1.08)}
+.brand span{font:400 26px/1 var(--D);letter-spacing:.03em;color:var(--ink)}
+.nav{display:none;gap:2px}
+.nav a{font:700 12px/1 var(--M);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:10px 11px;border-radius:10px}
+.nav a:hover,.nav a.on{background:var(--ink);color:var(--y)}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);transition:transform .14s}
+.ico:hover{transform:translate(-1px,-2px) rotate(-8deg)}
+.ico svg{width:18px;height:18px;fill:currentColor}
+.burger{display:inline-flex;flex-direction:column;gap:5px;justify-content:center;align-items:center;width:42px;height:42px;background:var(--ink);border:3px solid var(--ink);border-radius:12px}
+.burger span{width:20px;height:3px;background:var(--y);border-radius:2px;transition:.2s}
+.bar.open .burger span:first-child{transform:translateY(4px) rotate(45deg)}
+.bar.open .burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.bar.open .nav{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--y);padding:14px var(--pad) 20px;border-bottom:3px solid var(--ink)}
+.bar.open .nav a{font-size:15px;padding:14px 10px;border-bottom:1px dashed rgba(20,12,0,.25)}
+.bar .soc{display:none;gap:8px}
+@media(min-width:960px){.nav{display:flex}.burger{display:none}.bar .soc{display:flex}}
+
+/* ===== HERO: asymmetric kennel stage ===== */
+.hero{min-height:calc(100svh - 5px);padding:90px 0 40px;display:grid;align-items:center;overflow:clip}
+.hero .stage{display:grid;gap:28px;align-items:center;position:relative}
+@media(min-width:900px){.hero .stage{grid-template-columns:1.05fr .95fr;gap:20px;min-height:calc(100svh - 120px)}}
+.float{position:absolute;inset:-40px;z-index:0;pointer-events:none;overflow:hidden}
+.float > *{position:absolute;will-change:transform;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.15))}
+.kennel{position:relative;z-index:2;display:grid;place-items:center}
+.kennel .ring{position:absolute;width:min(92%,520px);aspect-ratio:1;border-radius:50%;background:
+  radial-gradient(circle at 50% 45%,transparent 42%,rgba(240,185,11,.35) 43%,rgba(240,185,11,.35) 48%,transparent 49%),
+  radial-gradient(circle at 50% 45%,var(--cream) 0 38%,transparent 39%);
+  border:4px solid var(--ink);box-shadow:0 0 0 10px rgba(254,200,3,.5),8px 10px 0 rgba(0,0,0,.18);
+  animation:spin 40s linear infinite}
+.kennel .ring::before{content:"";position:absolute;inset:12%;border-radius:50%;border:3px dashed rgba(20,12,0,.35)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.petbox{position:relative;z-index:3;width:min(88%,460px);cursor:pointer;touch-action:manipulation;user-select:none}
+.petbox img{width:100%;filter:drop-shadow(0 18px 0 rgba(0,0,0,.18));transition:transform .25s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 80%}
+.petbox:hover img{transform:scale(1.03) rotate(-1deg)}
+.petbox.petting img{animation:wag .45s ease}
+@keyframes wag{20%{transform:scale(1.06) rotate(-4deg)}50%{transform:scale(1.08) rotate(3deg)}80%{transform:scale(1.04) rotate(-2deg)}}
+.pet-hint{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);z-index:4;
+  font:700 11px/1 var(--M);letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--y);
+  padding:10px 14px;border-radius:999px;border:2.5px solid var(--ink);box-shadow:3px 3px 0 rgba(0,0,0,.2);white-space:nowrap;
+  animation:bounce 2.2s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateX(-50%) translateY(-6px)}}
+.hearts{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.hearts i{position:absolute;font-style:normal;font-size:22px;animation:floatHeart 1.1s ease-out forwards;opacity:0}
+@keyframes floatHeart{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--hx),var(--hy)) scale(1.3) rotate(var(--hr))}}
+.hcopy{position:relative;z-index:2;padding:10px 0 20px}
+.hcopy .pre{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px}
+.hcopy h1{font-size:clamp(64px,14vw,148px);margin:0 0 8px}
+.hcopy .sub{font:400 clamp(28px,5.5vw,56px)/.95 var(--D);letter-spacing:.02em;text-transform:uppercase;color:var(--ink);margin:0 0 18px}
+.hcopy .lead{max-width:420px;font-size:clamp(16px,1.7vw,19px);color:var(--ink2);margin-bottom:22px}
+.hcopy .lead b{background:linear-gradient(180deg,transparent 55%,rgba(252,213,53,.9) 55%);padding:0 2px}
+.tagrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.scrollcue{display:flex;align-items:center;gap:10px;margin-top:28px;font:700 11px/1 var(--M);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);opacity:.75}
+.scrollcue .dot{width:10px;height:10px;border-radius:50%;background:var(--ink);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.4);opacity:.4}}
+
+/* tape marquee */
+.tape-wrap{overflow:hidden;width:100%;margin:8px 0}
+.tape{background:var(--ink);color:var(--y);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);overflow:hidden;transform:rotate(-1.2deg) scale(1.04);margin:10px -2%;padding:14px 0;width:104%}
+.tape .track{display:flex;gap:40px;width:max-content;animation:marq 28s linear infinite;font:400 22px/1 var(--D);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tape .track span{display:inline-flex;align-items:center;gap:40px}
+.tape .track span::after{content:"✦";color:var(--gold)}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tape .track{animation:none}}
+
+/* section chrome */
+.sec{padding:88px 0}
+.sec .hd{margin-bottom:36px;max-width:720px}
+.sec .hd .pill{margin-bottom:16px}
+.sec .hd h2{font-size:clamp(42px,9vw,96px)}
+.sec .hd p{margin-top:14px;font-size:18px;color:var(--ink2);max-width:560px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+/* ===== STORY: horizontal comic panels ===== */
+.story{background:linear-gradient(180deg,var(--y) 0%,#ffd84a 40%,var(--y) 100%)}
+.panels{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,86%);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:8px 2px 28px;margin:0;padding-left:0;padding-right:0;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--ink) transparent;max-width:100%}
+.story .wrap{overflow:hidden}
+@media(min-width:900px){.panels{grid-auto-columns:minmax(340px,38%)}}
+.panel{scroll-snap-align:start;background:var(--card);border:3.5px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);
+  padding:22px 22px 26px;display:flex;flex-direction:column;gap:14px;min-height:340px;transform:rotate(var(--r,0deg));transition:transform .2s}
+.panel:hover{transform:rotate(0deg) translateY(-4px)}
+.panel .n{width:42px;height:42px;border-radius:14px;background:var(--ink);color:var(--y);display:grid;place-items:center;font:400 22px/1 var(--D)}
+.panel h3{font:400 28px/1.05 var(--D);text-transform:uppercase;letter-spacing:.02em}
+.panel p{color:var(--ink2);font-size:15.5px;flex:1}
+.panel .src{font:700 11px/1.3 var(--M);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-top:auto}
+.panel .src a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.panel.fact{background:var(--ink);color:var(--cream);box-shadow:6px 6px 0 var(--gold)}
+.panel.fact p{color:rgba(255,248,224,.88)}
+.panel.fact .n{background:var(--y);color:var(--ink)}
+.panel.fact .src{color:rgba(254,200,3,.7)}
+.panel.claim{background:var(--cream)}
+.note{margin-top:22px;padding:16px 18px;border:2.5px dashed var(--ink);border-radius:16px;background:rgba(255,255,255,.35);font-size:14.5px;color:var(--ink2)}
+.note b{color:var(--ink)}
+
+/* ===== ASSEMBLE: circular tunduk puzzle ===== */
+.asm{background:var(--ink);color:var(--cream);padding:100px 0;overflow:clip}
+.asm .hd h2{color:var(--cream);-webkit-text-stroke:.04em #000;text-shadow:.05em .06em 0 #000}
+.asm .hd p{color:rgba(255,243,207,.75)}
+.wheel-wrap{position:relative;width:min(100%,560px);margin:48px auto 0;aspect-ratio:1}
+.wheel{position:absolute;inset:0;border-radius:50%;border:4px solid var(--gold);box-shadow:0 0 0 12px rgba(240,185,11,.15),0 0 60px rgba(252,213,53,.25);overflow:hidden;background:#1a1200}
+.wheel .spoke{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.mgrid{position:absolute;inset:8%;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);gap:3px;border-radius:50%;overflow:hidden}
+.mgrid i{display:block;background-image:url(logo-tile.jpg);background-color:#2a1a00;opacity:0;transform:scale(.3) rotate(var(--rot,20deg));
+  transition:opacity .35s,transform .55s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 .5px rgba(254,200,3,.15)}
+.mgrid.on i{opacity:1;transform:none}
+.mgrid::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 40px rgba(0,0,0,.45);pointer-events:none}
+.asm-cap{text-align:center;margin-top:28px;font:700 12px/1 var(--M);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+
+/* ===== GALLERY ===== */
+.gallery{background:var(--y)}
+.masonry{columns:2 260px;column-gap:16px;margin-top:40px}
+@media(min-width:900px){.masonry{columns:3 280px;column-gap:18px}}
+.masonry figure{break-inside:avoid;margin:0 0 16px;background:var(--card);border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:4px 4px 0 var(--ink);
+  cursor:zoom-in;transition:transform .18s,box-shadow .18s;transform:rotate(var(--r,0deg))}
+.masonry figure:hover{transform:rotate(0) translateY(-4px) scale(1.015);box-shadow:7px 8px 0 var(--ink)}
+.masonry img{width:100%;aspect-ratio:1;object-fit:cover;background:#ffe08a}
+.masonry figcaption{padding:10px 12px 12px;font:700 11px/1.2 var(--M);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+
+/* ===== VOICES ===== */
+.voices{background:#ffd33a;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.vgrid{display:grid;gap:22px;margin-top:36px}
+@media(min-width:860px){.vgrid{grid-template-columns:1fr 1fr}}
+.vcard{background:var(--white);border:3.5px solid var(--ink);border-radius:22px;padding:18px;box-shadow:6px 6px 0 var(--ink);min-height:200px}
+.vcard .who{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.vcard .who .av{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink);background:var(--y);display:grid;place-items:center;font:400 20px/1 var(--D)}
+.vcard .who b{font:400 22px/1 var(--D);text-transform:uppercase}
+.vcard .who span{display:block;font:700 11px/1.3 var(--M);letter-spacing:.08em;color:var(--mut);margin-top:4px}
+.twitter-tweet{margin:0 auto !important}
+
+/* ===== TOKEN ===== */
+.token{background:var(--y)}
+.tgrid{display:grid;gap:28px;margin-top:36px}
+@media(min-width:900px){.tgrid{grid-template-columns:1.1fr .9fr;align-items:start}}
+.card{background:var(--card);border:3.5px solid var(--ink);border-radius:24px;padding:24px;box-shadow:6px 6px 0 var(--ink)}
+.card h3{font:400 28px/1 var(--D);text-transform:uppercase;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.stat{background:var(--ink);color:var(--cream);border-radius:16px;padding:14px 14px 16px}
+.stat small{display:block;font:700 10px/1 var(--M);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.stat b{font:400 22px/1.1 var(--D);word-break:break-word}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.howto{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;background:rgba(255,255,255,.45);border:2.5px solid var(--ink);border-radius:16px;padding:14px}
+.step .n{width:44px;height:44px;border-radius:12px;background:var(--y);border:2.5px solid var(--ink);display:grid;place-items:center;font:400 22px/1 var(--D)}
+.step h4{font:400 20px/1 var(--D);text-transform:uppercase;margin-bottom:4px}
+.step p{font-size:14.5px;color:var(--ink2)}
+.alts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.alts a{font:700 12px/1 var(--M);color:var(--ink);text-decoration:underline}
+
+/* ===== CHART ===== */
+.chart{background:var(--ink);color:var(--cream);padding:88px 0}
+.chart .hd h2{color:var(--cream)}
+.chart .hd p{color:rgba(255,243,207,.7)}
+.cbox{margin-top:28px;background:#0e0a04;border:3px solid var(--gold);border-radius:22px;overflow:hidden;box-shadow:0 0 40px rgba(240,185,11,.2);padding:6px;min-height:420px}
+#chartframe{display:block;width:100%;height:560px;border:0;border-radius:16px;background:#0e0a04}
+#chartsoon{display:grid;place-items:center;min-height:420px;text-align:center;padding:40px 20px}
+#chartsoon .big{font:400 clamp(36px,7vw,72px)/.95 var(--D);text-transform:uppercase;color:var(--y);margin-bottom:12px}
+#chartsoon p{max-width:420px;color:rgba(255,243,207,.7)}
+@media(max-width:700px){#chartframe{height:420px}#chartsoon{min-height:320px}}
+
+/* footer */
+footer{background:var(--y);border-top:3px solid var(--ink);padding:48px 0 60px}
+footer .logo{width:72px;height:72px;border-radius:50%;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);margin-bottom:16px}
+footer .nm{font:400 36px/1 var(--D);text-transform:uppercase;margin-bottom:10px}
+footer .fl{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0;font:700 12px/1 var(--M);letter-spacing:.1em;text-transform:uppercase}
+footer .fl a{text-decoration:none;border-bottom:2px solid transparent}
+footer .fl a:hover{border-color:var(--ink)}
+footer .d{font-size:13px;color:var(--ink2);max-width:720px;line-height:1.55}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,7,0,.92);display:grid;place-items:center;padding:20px}
+.lb[hidden]{display:none}
+.lb img{max-width:min(920px,94vw);max-height:78vh;border:4px solid var(--y);border-radius:16px;box-shadow:0 0 0 3px var(--ink)}
+.lb figcaption{color:var(--y);text-align:center;margin-top:12px;font:700 12px/1 var(--M);letter-spacing:.12em;text-transform:uppercase}
+.lbx,.lb .prev,.lb .next{position:absolute;width:48px;height:48px;border-radius:50%;background:var(--y);border:3px solid var(--ink);font:400 28px/1 var(--D);display:grid;place-items:center}
+.lbx{top:18px;right:18px}
+.lb .prev{left:14px;top:50%}.lb .next{right:14px;top:50%}
+
+/* toast + sparks + paws */
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);z-index:110;background:var(--ink);color:var(--y);
+  padding:14px 18px;border-radius:14px;border:3px solid var(--gold);font:700 13px/1.3 var(--M);opacity:0;pointer-events:none;transition:.25s;max-width:min(92vw,420px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.spark{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--c,#FCD535);pointer-events:none;z-index:120;animation:spk .9s ease-out forwards}
+@keyframes spk{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+.pawtrail{position:fixed;width:22px;height:22px;pointer-events:none;z-index:70;opacity:.55;background:url(icon-paw.svg) center/contain no-repeat;animation:pawfade .9s ease-out forwards;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.3))}
+@keyframes pawfade{to{opacity:0;transform:scale(.4) rotate(20deg)}}
+
+@media(max-width:700px){
+  .hcopy h1{font-size:clamp(56px,18vw,96px)}
+  .pet-hint{font-size:10px;padding:8px 10px}
+  .sec{padding:64px 0}
+  .panel{min-height:300px}
+  .brand span{font-size:20px}
+  .ca{padding:6px;gap:6px;flex-wrap:wrap}
+  .ca code{font-size:12px;flex:1 1 auto;max-width:100%}
+  .ca .cp{flex:none}
+  .stats{grid-template-columns:1fr;gap:10px}
+  .stat b{font-size:18px;word-break:break-word}
+  .actions .btn{width:100%}
+  .card{padding:18px}
+  #chartsoon{min-height:360px;padding:32px 16px}
+  #chartsoon .big{font-size:clamp(32px,10vw,48px)}
+}
+@media(max-width:420px){
+  .brand span{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<div class="prog" aria-hidden="true"></div>
+
+<nav class="bar" id="bar" aria-label="Main">
+  <div class="in">
+    <a class="brand" href="#top"><img src="logo-512.jpg" alt=""><span>AY KANYSH</span></a>
+    <div class="nav" id="nav">
+      <a href="#story">Story</a><a href="#assemble">Assemble</a><a href="#gallery">Gallery</a>
+      <a href="#voices">Voices</a><a href="#token">Token</a><a href="#chart">Chart</a>
+    </div>
+    <div class="soc">
+      <a class="ico" href="https://x.com/Sonny_crypto/status/2131084624285614104" target="_blank" rel="noopener" aria-label="Origin post on X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="btn sm y" data-link="buy" href="#token"><span class="lbl">Buy</span><em class="chip" data-chip>soon</em></a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="htitle">
+  <div class="wrap stage">
+    <div class="float" id="float" aria-hidden="true"></div>
+
+    <div class="kennel">
+      <div class="ring" aria-hidden="true"></div>
+      <div class="petbox" id="petbox" role="button" tabindex="0" aria-label="Pet Ay Kanysh">
+        <img src="dog.webp" alt="Cartoon portrait of Ay Kanysh, the long-haired black-and-tan Kyrgyz Taigan" width="720" height="720" decoding="async">
+        <div class="hearts" id="hearts" aria-hidden="true"></div>
+        <div class="pet-hint">👆 tap to pet</div>
+      </div>
+    </div>
+
+    <div class="hcopy">
+      <div class="pre"><span class="pill">CZ's other dog</span><span class="pill light">Moon queen</span></div>
+      <h1 id="htitle" class="boom">AY<br>KANYSH</h1>
+      <p class="sub">$AYKANYSH</p>
+      <p class="lead">Everyone knows <b>Broccoli</b>. Meet the rare Kyrgyz Taigan gifted to CZ — a community memecoin for the dog named <b>Ay Kanysh</b>.</p>
+      <div class="tagrow">
+        <span class="pill light">🐾 Taigan</span>
+        <span class="pill light">🌕 Ay = moon</span>
+        <span class="pill light">🏕 Not a yurt</span>
+      </div>
+      <div class="scrollcue"><span class="dot"></span> Scroll the story</div>
+    </div>
+  </div>
+</section>
+
+<div class="tape-wrap" aria-hidden="true"><div class="tape"><div class="track">
+  <span>AY KANYSH</span><span>CZ'S OTHER DOG</span><span>KYRGYZ TAIGAN</span><span>MOON QUEEN</span><span>NOT BROCCOLI</span><span>HEAD PATS ONLY</span>
+  <span>AY KANYSH</span><span>CZ'S OTHER DOG</span><span>KYRGYZ TAIGAN</span><span>MOON QUEEN</span><span>NOT BROCCOLI</span><span>HEAD PATS ONLY</span>
+</div></div></div>
+
+<!-- STORY -->
+<section class="sec story" id="story" aria-labelledby="story-h">
+  <div class="wrap">
+    <header class="hd rv">
+      <span class="pill">01 · The story</span>
+      <h2 id="story-h" class="boom ink">From a yurt<br>to a Taigan</h2>
+      <p>Swipe the comic panels. Confirmed facts first — then the name claim.</p>
+    </header>
+
+    <div class="panels" id="panels">
+      <article class="panel fact rv" style="--r:-1.2deg">
+        <div class="n">1</div>
+        <h3>No tent.</h3>
+        <p>Kyrgyz President Sadyr Japarov wanted to give CZ a big yurt. CZ said no. So Japarov insisted on a dog — a rare Kyrgyz Taigan.</p>
+        <div class="src">Confirmed · NYT profile · Oct 2026</div>
+      </article>
+      <article class="panel fact rv" style="--r:1deg">
+        <div class="n">2</div>
+        <h3>CZ said it.</h3>
+        <p>“He originally wanted to give me a tent, one of those large tents. I said no tent, so he insisted on giving me a dog.” — CZ, in the NYT.</p>
+        <div class="src">CZ · New York Times</div>
+      </article>
+      <article class="panel fact rv" style="--r:-.6deg">
+        <div class="n">3</div>
+        <h3>Two dogs.</h3>
+        <p>CZ keeps a Belgian Malinois named Broccoli (because it sounds like “blockchain”) and this Taigan, now in Abu Dhabi. Broccoli is famous. The Taigan wasn’t — until now.</p>
+        <div class="src">NYT · CZ household</div>
+      </article>
+      <article class="panel claim rv" style="--r:1.4deg">
+        <div class="n">4</div>
+        <h3>The name.</h3>
+        <p>@Sonny_crypto posted that the dog’s full name is <b>Favorit-Alatoo Ay Kanysh</b>, citing an email from Kyrgyzstan’s Union of Cynologists. “Ay Kanysh” is a Kyrgyz female name often glossed as “moon queen.”</p>
+        <div class="src"><a href="https://x.com/Sonny_crypto/status/2131084624285614104" target="_blank" rel="noopener">@Sonny_crypto · Dec 11, 2026</a></div>
+      </article>
+      <article class="panel claim rv" style="--r:-1deg">
+        <div class="n">5</div>
+        <h3>Verify.</h3>
+        <p>The cynologists’ email names the donated puppy. Sonny says CZ’s personal confirmation is still pending. No CZ or Elon X posts about the dog were found. Don’t trust — verify.</p>
+        <div class="src">Community claim · unconfirmed by CZ</div>
+      </article>
+      <article class="panel rv" style="--r:.8deg">
+        <div class="n">6</div>
+        <h3>Ambassador.</h3>
+        <p>Kyrgyz Ambassador to the US @baisalov confirmed the Taigan was featured in the NYT profile — and joked that it was a yurt, not a “tent.”</p>
+        <div class="src"><a href="https://x.com/baisalov/status/2106017576455201268" target="_blank" rel="noopener">@baisalov · Oct 2, 2026</a></div>
+      </article>
+    </div>
+
+    <p class="note rv"><b>Accuracy note:</b> The Taigan gift is confirmed by CZ in the NYT. The name “Ay Kanysh” is a community claim from @Sonny_crypto and a Kyrgyz cynologists’ email — not yet confirmed by CZ on X. This site is a community memecoin and is not affiliated with CZ, Japarov, Binance or the Union of Cynologists.</p>
+  </div>
+</section>
+
+<!-- ASSEMBLE -->
+<section class="asm" id="assemble" aria-label="Assemble the tunduk">
+  <div class="wrap">
+    <header class="hd rv" style="text-align:center;margin-left:auto;margin-right:auto">
+      <span class="pill" style="background:var(--y);color:var(--ink)">02 · Assemble</span>
+      <h2 class="boom">Piece the<br>tunduk</h2>
+      <p style="margin-left:auto;margin-right:auto">Scroll to snap the logo tiles into the Kyrgyz sun-wheel.</p>
+    </header>
+    <div class="wheel-wrap">
+      <div class="wheel">
+        <div class="mgrid" id="mgrid" role="img" aria-label="Ay Kanysh logo assembling from tiles"></div>
+      </div>
+    </div>
+    <p class="asm-cap">Scroll · tiles lock in</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec gallery" id="gallery" aria-labelledby="gal-h">
+  <div class="wrap">
+    <header class="hd rv">
+      <span class="pill">03 · Gallery</span>
+      <h2 id="gal-h" class="boom ink">Good dog<br>energy</h2>
+      <p>Twelve original cartoons of Ay Kanysh — steppe runs, yurt peeks, moon howls and head pats. Tap to open.</p>
+    </header>
+    <div class="masonry" id="masonry">
+      <figure style="--r:-1deg"><img src="gallery-01.webp" alt="Ay Kanysh running across the Kyrgyz steppe" loading="lazy" width="900" height="900"><figcaption>Steppe sprint</figcaption></figure>
+      <figure style="--r:1.2deg"><img src="gallery-02.webp" alt="Ay Kanysh peeking from a yurt" loading="lazy" width="900" height="900"><figcaption>Yurt peek</figcaption></figure>
+      <figure style="--r:-.5deg"><img src="gallery-03.webp" alt="Ay Kanysh under a full moon" loading="lazy" width="900" height="900"><figcaption>Moon queen</figcaption></figure>
+      <figure style="--r:.8deg"><img src="gallery-04.webp" alt="Ay Kanysh wearing CZ-style glasses" loading="lazy" width="900" height="900"><figcaption>Glasses on</figcaption></figure>
+      <figure style="--r:-1.1deg"><img src="gallery-05.webp" alt="Ay Kanysh with a tunduk sun emblem" loading="lazy" width="900" height="900"><figcaption>Tunduk pride</figcaption></figure>
+      <figure style="--r:1deg"><img src="gallery-06.webp" alt="Ay Kanysh holding broccoli as a joke about Broccoli the Malinois" loading="lazy" width="900" height="900"><figcaption>Not Broccoli</figcaption></figure>
+      <figure style="--r:-.7deg"><img src="gallery-07.webp" alt="Ay Kanysh getting head pats" loading="lazy" width="900" height="900"><figcaption>Head pats</figcaption></figure>
+      <figure style="--r:1.3deg"><img src="gallery-08.webp" alt="Ay Kanysh flying with a cape" loading="lazy" width="900" height="900"><figcaption>Cape hero</figcaption></figure>
+      <figure style="--r:-1deg"><img src="gallery-09.webp" alt="Ay Kanysh sleeping" loading="lazy" width="900" height="900"><figcaption>Nap time</figcaption></figure>
+      <figure style="--r:.6deg"><img src="gallery-10.webp" alt="Ay Kanysh riding a bone rocket" loading="lazy" width="900" height="900"><figcaption>Bone rocket</figcaption></figure>
+      <figure style="--r:-.9deg"><img src="gallery-11.webp" alt="Close-up of Ay Kanysh" loading="lazy" width="900" height="900"><figcaption>Close-up cutie</figcaption></figure>
+      <figure style="--r:1.1deg"><img src="gallery-12.webp" alt="Ay Kanysh as a champion" loading="lazy" width="900" height="900"><figcaption>Champion pup</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- VOICES -->
+<section class="sec voices" id="voices" aria-labelledby="voices-h">
+  <div class="wrap">
+    <header class="hd rv">
+      <span class="pill">04 · Voices</span>
+      <h2 id="voices-h" class="boom ink">The posts<br>that matter</h2>
+      <p>Only the essential ones — the name origin and the ambassador’s confirmation.</p>
+    </header>
+    <div class="vgrid">
+      <div class="vcard rv">
+        <div class="who"><div class="av">S</div><div><b>@Sonny_crypto</b><span>Origin · name claim · Dec 11, 2026</span></div></div>
+        <blockquote class="twitter-tweet" data-dnt="true" data-theme="light"><a href="https://x.com/Sonny_crypto/status/2131084624285614104">View post</a></blockquote>
+      </div>
+      <div class="vcard rv">
+        <div class="who"><div class="av">B</div><div><b>@baisalov</b><span>Kyrgyz Ambassador · Oct 2, 2026</span></div></div>
+        <blockquote class="twitter-tweet" data-dnt="true" data-theme="light"><a href="https://x.com/baisalov/status/2106017576455201268">View post</a></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOKEN -->
+<section class="sec token" id="token" aria-labelledby="token-h">
+  <div class="wrap">
+    <header class="hd rv">
+      <span class="pill">05 · Token</span>
+      <h2 id="token-h" class="boom ink">Fetch the<br>contract</h2>
+      <p>CA stays <b>0xcomingsoon</b> until the official address is posted here. Chain links update once the chain is set.</p>
+    </header>
+    <div class="tgrid">
+      <div class="card rv">
+        <h3>Contract</h3>
+        <div class="ca soon" data-copy>
+          <small data-cfg="chainName">BNB Chain</small>
+          <code data-ca-full>0xcomingsoon</code>
+          <button class="cp" type="button" data-copy-label>COPY</button>
+        </div>
+        <div class="stats" id="stats">
+          <div class="stat"><small>Ticker</small><b>$AYKANYSH</b></div>
+          <div class="stat"><small>Supply</small><b data-cfg="supplyFmt">1,000,000,000</b></div>
+          <div class="stat"><small>Chain</small><b data-cfg="chainSub">BNB Smart Chain (BSC)</b></div>
+          <div class="stat"><small>DEX</small><b data-cfg="dexName">PancakeSwap</b></div>
+        </div>
+        <div class="actions">
+          <a class="btn y" data-link="buy" href="#token"><span class="lbl">Buy $AYKANYSH</span><em class="chip" data-chip>soon</em></a>
+          <a class="btn cream" data-link="chart" href="#chart"><span class="lbl">Chart</span><em class="chip" data-chip>soon</em></a>
+          <a class="btn cream" data-link="gmgn" href="#token"><span class="lbl">GMGN</span><em class="chip" data-chip>soon</em></a>
+          <a class="btn cream" data-link="explorer" href="#token"><span class="lbl" data-cfg="explorerName">BscScan</span><em class="chip" data-chip>soon</em></a>
+        </div>
+      </div>
+      <div class="card rv">
+        <h3>How to buy</h3>
+        <div class="howto">
+          <div class="step"><div class="n">1</div><div><h4>Wallet</h4><p data-step="1">Install MetaMask, Trust Wallet or Binance Wallet and write the recovery phrase down offline. Never share it.</p></div></div>
+          <div class="step"><div class="n">2</div><div><h4>Get gas</h4><p data-step="2">Buy BNB on an exchange and send it to your wallet. Keep a little BNB for gas, and make sure your wallet is on BNB Smart Chain.</p></div></div>
+          <div class="step"><div class="n">3</div><div><h4>Wait for CA</h4><p>When the official contract is posted on this page, copy it from above. Ignore any address from DMs or random replies.</p></div></div>
+          <div class="step"><div class="n">4</div><div><h4>Swap</h4><p data-step="4">Hit Buy and PancakeSwap opens with the token filled in. Check slippage, confirm.</p><div class="alts" id="alts"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHART -->
+<section class="sec chart" id="chart" aria-labelledby="chart-h">
+  <div class="wrap">
+    <header class="hd rv">
+      <span class="pill" style="background:var(--y);color:var(--ink)">06 · Live chart</span>
+      <h2 id="chart-h" class="boom">Number go<br>woof?</h2>
+      <p>DexScreener goes live the moment the official CA is posted.</p>
+    </header>
+    <div class="cbox">
+      <iframe id="chartframe" title="$AYKANYSH DexScreener chart" loading="lazy" referrerpolicy="no-referrer" hidden></iframe>
+      <div id="chartsoon">
+        <div class="big">Chart goes live<br>with the CA</div>
+        <p>Once the official contract is posted, this panel becomes a live DexScreener chart. Until then — paws only.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="logo" src="logo-512.jpg" alt="">
+    <div class="nm">AY KANYSH</div>
+    <div class="fl">
+      <a href="#story">Story</a><a href="#gallery">Gallery</a><a href="#voices">Voices</a>
+      <a href="#token">Token</a><a href="#chart">Chart</a>
+      <a href="https://x.com/Sonny_crypto/status/2131084624285614104" target="_blank" rel="noopener">Origin post</a>
+    </div>
+    <p class="d">$AYKANYSH is a community memecoin with no intrinsic value and no expectation of financial return. It is not affiliated with Changpeng Zhao (CZ), Sadyr Japarov, Binance, the Kyrgyz Union of Cynologists, or @Sonny_crypto, and none of them endorse it. The Taigan gift is confirmed via the NYT; the name “Ay Kanysh” is a community claim awaiting CZ confirmation. Nothing here is financial advice. Crypto is risky — only use money you can afford to lose.</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lbx" aria-label="Close">×</button>
+  <button class="prev" aria-label="Previous">‹</button>
+  <figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
+  <button class="next" aria-label="Next">›</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<script>
+/* =====================================================================
+   ONE PLACE TO EDIT. When you post the official CA:
+     1. chain -> "bsc" | "solana" | "ethereum" | "base" | "tron"
+     2. ca    -> the real contract address ("comingsoon" = placeholder)
+   ===================================================================== */
+const CONFIG = {
+  chain: "bsc",
+  ca: "0xcomingsoon",
+  links: { x: "https://x.com/Sonny_crypto/status/2131084624285614104", telegram: "" },
+  overrides: { dexName: "", buyUrl: "", chartUrl: "", gmgnUrl: "", explorerUrl: "", nativeSymbol: "" },
+  supply: 1000000000,
+  extraStats: []
+};
+
+const CHAINS = {
+  tba: { name: "TBA", dex: "TBA", native: "", sub: "Announced with the CA" },
+  bsc: {
+    name: "BNB Chain", dex: "PancakeSwap", native: "BNB", sub: "BNB Smart Chain (BSC)",
+    buy: ca => "https://pancakeswap.finance/swap?chain=bsc&outputCurrency=" + ca, alts: [],
+    chart: ca => "https://dexscreener.com/bsc/" + ca, embed: ca => "https://dexscreener.com/bsc/" + ca + "?embed=1&theme=dark&info=0",
+    gmgn: ca => "https://gmgn.ai/bsc/token/" + ca,
+    explorerName: "BscScan", explorer: ca => "https://bscscan.com/token/" + ca,
+    wallet: "MetaMask, Trust Wallet or Binance Wallet", gas: "Keep a little BNB for gas, and make sure your wallet is on BNB Smart Chain."
+  },
+  solana: {
+    name: "Solana", dex: "Pump.fun / Raydium / Jupiter", native: "SOL", sub: "Fast and cheap",
+    buy: ca => "https://pump.fun/coin/" + ca,
+    alts: [["Raydium", ca => "https://raydium.io/swap/?inputMint=sol&outputMint=" + ca], ["Jupiter", ca => "https://jup.ag/swap/SOL-" + ca]],
+    chart: ca => "https://dexscreener.com/solana/" + ca, embed: ca => "https://dexscreener.com/solana/" + ca + "?embed=1&theme=dark&info=0",
+    gmgn: ca => "https://gmgn.ai/sol/token/" + ca,
+    explorerName: "Solscan", explorer: ca => "https://solscan.io/token/" + ca,
+    wallet: "Phantom or Solflare", gas: "Keep a little SOL for network fees."
+  },
+  ethereum: {
+    name: "Ethereum", dex: "Uniswap", native: "ETH", sub: "Ethereum mainnet",
+    buy: ca => "https://app.uniswap.org/swap?chain=mainnet&outputCurrency=" + ca, alts: [],
+    chart: ca => "https://dexscreener.com/ethereum/" + ca, embed: ca => "https://dexscreener.com/ethereum/" + ca + "?embed=1&theme=dark&info=0",
+    gmgn: ca => "https://gmgn.ai/eth/token/" + ca,
+    explorerName: "Etherscan", explorer: ca => "https://etherscan.io/token/" + ca,
+    wallet: "MetaMask or Rabby", gas: "Keep some extra ETH for gas."
+  },
+  base: {
+    name: "Base", dex: "Uniswap / Aerodrome", native: "ETH", sub: "Ethereum L2 by Coinbase",
+    buy: ca => "https://app.uniswap.org/swap?chain=base&outputCurrency=" + ca,
+    alts: [["Aerodrome", ca => "https://aerodrome.finance/swap?to=" + ca]],
+    chart: ca => "https://dexscreener.com/base/" + ca, embed: ca => "https://dexscreener.com/base/" + ca + "?embed=1&theme=dark&info=0",
+    gmgn: ca => "https://gmgn.ai/base/token/" + ca,
+    explorerName: "BaseScan", explorer: ca => "https://basescan.org/token/" + ca,
+    wallet: "Coinbase Wallet, MetaMask or Rabby", gas: "Bridge ETH to Base. Fees are tiny."
+  },
+  tron: {
+    name: "Tron", dex: "SunPump / SunSwap", native: "TRX", sub: "TRON network",
+    buy: ca => "https://sunpump.meme/token/" + ca, alts: [["SunSwap", ca => "https://sunswap.com/#/v2"]],
+    chart: ca => "https://dexscreener.com/tron/" + ca, embed: ca => "https://dexscreener.com/tron/" + ca + "?embed=1&theme=dark&info=0",
+    gmgn: ca => "https://gmgn.ai/tron/token/" + ca,
+    explorerName: "Tronscan", explorer: ca => "https://tronscan.org/#/token20/" + ca,
+    wallet: "TronLink or Trust Wallet", gas: "Keep some TRX to pay network fees."
+  }
+};
+const ALIASES = { sol: "solana", bnb: "bsc", bnbchain: "bsc", "bnb chain": "bsc", bnbsmartchain: "bsc", binance: "bsc",
+  eth: "ethereum", mainnet: "ethereum", trx: "tron", "": "tba" };
+
+function resolve(cfg) {
+  const raw = String(cfg.chain || "").trim().toLowerCase();
+  const key = ALIASES[raw] || raw;
+  let p = CHAINS[key];
+  if (!p) { console.warn("[AYK] No preset for chain '" + cfg.chain + "'."); p = { name: raw, dex: "TBA", native: "", sub: "", alts: [] }; }
+  const ca = String(cfg.ca || "").trim();
+  const placeholder = !ca || /coming\s*soon/i.test(ca);
+  const live = key !== "tba" && !placeholder;
+  const o = cfg.overrides || {};
+  const R = { key, live, ca: placeholder ? "0xcomingsoon" : ca,
+    chainName: p.name, chainSub: p.sub || "", dexName: o.dexName || p.dex, native: o.nativeSymbol || p.native,
+    wallet: p.wallet || "a wallet", gas: p.gas || "", explorerName: p.explorerName || "Explorer",
+    buyUrl: "", chartUrl: "", gmgnUrl: "", embedUrl: "", explorerUrl: "", alts: [] };
+  if (live) {
+    R.buyUrl = o.buyUrl || (p.buy ? p.buy(ca) : "");
+    R.chartUrl = o.chartUrl || (p.chart ? p.chart(ca) : "");
+    R.gmgnUrl = o.gmgnUrl || (p.gmgn ? p.gmgn(ca) : "");
+    R.embedUrl = (p.embed && !o.chartUrl) ? p.embed(ca) : "";
+    R.explorerUrl = o.explorerUrl || (p.explorer ? p.explorer(ca) : "");
+    R.alts = (p.alts || []).map(a => [a[0], a[1](ca)]);
+  }
+  R.short = R.ca.length > 16 ? R.ca.slice(0, 6) + "..." + R.ca.slice(-4) : R.ca;
+  R.supplyFmt = Number(cfg.supply || 0).toLocaleString("en-US");
+  return R;
+}
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const toastEl = $("#toast"); let toastT;
+function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("on"), 2600); }
+
+function render(cfg) {
+  const R = resolve(cfg);
+  $$("[data-cfg]").forEach(el => { const k = el.dataset.cfg; el.textContent = R[k] != null ? R[k] : ""; });
+  $$("[data-ca-full]").forEach(el => el.textContent = R.ca);
+  $$("[data-copy]").forEach(el => { el.classList.toggle("soon", !R.live); el.dataset.value = R.live ? R.ca : ""; });
+  const urls = { buy: R.buyUrl, chart: R.chartUrl, gmgn: R.gmgnUrl, explorer: R.explorerUrl };
+  $$("[data-link]").forEach(a => {
+    const k = a.dataset.link, url = urls[k], chip = $("[data-chip]", a), ok = R.live && url;
+    a.classList.toggle("is-soon", !ok);
+    if (ok) { a.href = url; a.target = "_blank"; a.rel = "noopener"; a.removeAttribute("aria-disabled"); if (chip) chip.hidden = true; }
+    else { a.href = a.closest("#chart") ? "#chart" : "#token"; a.removeAttribute("target"); a.setAttribute("aria-disabled", "true"); if (chip) { chip.hidden = false; chip.textContent = R.live ? "n/a" : "soon"; } }
+  });
+  const nat = R.native || "the chain's native coin";
+  const steps = {
+    1: R.wallet ? "Install <b>" + R.wallet + "</b> and write the recovery phrase down offline. Never share it." : null,
+    2: "Buy <b>" + nat + "</b> on an exchange and send it to your wallet. " + R.gas,
+    4: "Hit Buy and <b>" + R.dexName.split(" / ")[0] + "</b> opens with the token filled in. Check slippage, confirm."
+  };
+  $$("[data-step]").forEach(p => { const t = steps[p.dataset.step]; if (t) p.innerHTML = t; });
+  const alts = $("#alts"); if (alts) { alts.innerHTML = ""; R.alts.forEach(([n, u]) => { const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = "or " + n; alts.appendChild(a); }); }
+  $$("#stats .stat.extra").forEach(e => e.remove());
+  (cfg.extraStats || []).forEach(s => { const d = document.createElement("div"); d.className = "stat extra"; d.innerHTML = "<small></small><b></b>"; $("small", d).textContent = s.k; $("b", d).textContent = s.v; $("#stats").appendChild(d); });
+  const f = $("#chartframe"), soon = $("#chartsoon"), showChart = R.live && R.embedUrl;
+  if (f) { f.hidden = !showChart; if (soon) soon.hidden = !!showChart; if (showChart && f.getAttribute("src") !== R.embedUrl) f.src = R.embedUrl; }
+  document.title = "AY KANYSH ($AYKANYSH)" + (R.live ? " on " + R.chainName : "") + " | CZ's other dog";
+  window.AYK_RESOLVED = R;
+  return R;
+}
+render(CONFIG);
+
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FINE = matchMedia("(hover:hover) and (pointer:fine)").matches;
+const MOB = innerWidth < 700;
+
+/* burger */
+const bar = $("#bar"), burger = $("#burger");
+burger.addEventListener("click", () => {
+  const open = bar.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open ? "true" : "false");
+});
+$$("#nav a").forEach(a => a.addEventListener("click", () => { bar.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }));
+
+/* sparks */
+function sparks(x, y, n) {
+  if (RM) return;
+  const cols = ["#FCD535", "#F0B90B", "#FBDDB7", "#fff", "#ff9a1a"];
+  for (let i = 0; i < (n || 14); i++) {
+    const s = document.createElement("i"); s.className = "spark";
+    s.style.left = x + "px"; s.style.top = y + "px";
+    const a = Math.random() * Math.PI * 2, r = 36 + Math.random() * 100;
+    s.style.setProperty("--x", Math.cos(a) * r + "px");
+    s.style.setProperty("--y", Math.sin(a) * r - 24 + "px");
+    s.style.setProperty("--c", cols[i % cols.length]);
+    document.body.appendChild(s); setTimeout(() => s.remove(), 900);
+  }
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".btn,.cp"); if (b) sparks(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, b.matches(".cp") ? 22 : 12);
+  const c = e.target.closest("[data-copy]");
+  if (c) {
+    const v = c.dataset.value;
+    if (!v) { c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); toast("CA isn't posted yet. Don't trust any address until it's on this page."); return; }
+    const done = () => { const l = $("[data-copy-label]", c); if (l) l.textContent = "COPIED!"; toast("CA copied. Double-check it on the chart."); setTimeout(() => { if (l) l.textContent = "COPY"; }, 1800); };
+    const fallback = () => { const t = document.createElement("textarea"); t.value = v; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (_) { toast(v); } t.remove(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(done, fallback); else fallback();
+    return;
+  }
+  const soon = e.target.closest("a.is-soon");
+  if (soon) { e.preventDefault(); soon.classList.remove("shake"); void soon.offsetWidth; soon.classList.add("shake"); toast("Coming soon. The CA goes up on this page first."); }
+});
+
+/* reveal */
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: .05 }) : null;
+$$(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+setTimeout(() => $$(".rv").forEach(el => el.classList.add("in")), 4500);
+
+/* nav active */
+const navA = $$("#nav a");
+if ("IntersectionObserver" in window) {
+  const so = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) navA.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+  }), { rootMargin: "-40% 0px -50% 0px" });
+  ["story", "assemble", "gallery", "voices", "token", "chart"].forEach(id => { const el = document.getElementById(id); if (el) so.observe(el); });
+}
+
+/* progress */
+const prog = $(".prog");
+let tick = false;
+function frame() {
+  tick = false;
+  const h = document.documentElement;
+  prog.style.setProperty("--p", (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)).toFixed(4));
+}
+addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
+frame();
+
+/* floating icons */
+(function () {
+  const box = $("#float"); if (!box) return;
+  const kinds = ["icon-paw.svg", "icon-bone.svg", "icon-moon.svg", "icon-yurt.svg", "icon-tunduk.svg", "icon-paw.svg", "icon-bone.svg", "icon-moon.svg"];
+  const n = MOB ? 8 : 14, items = [];
+  let mx = 0, my = 0;
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement("img");
+    el.src = kinds[i % kinds.length]; el.alt = "";
+    el.style.width = (26 + Math.random() * 28) + "px";
+    el.style.opacity = (.5 + Math.random() * .4).toFixed(2);
+    let x = Math.random() * 100;
+    if (MOB) { x = Math.random() < .5 ? Math.random() * 8 : 86 + Math.random() * 10; }
+    else if (x > 28 && x < 72) x = x < 50 ? x - 24 : x + 24;
+    let y = 4 + Math.random() * 88;
+    if (MOB) { el.style.width = (18 + Math.random() * 12) + "px"; y = 2 + Math.random() * 40; }
+    const it = { el, x, y, d: .25 + Math.random() * 1.1, ph: Math.random() * 6.28, sp: .25 + Math.random() * .55 };
+    el.style.left = it.x + "%"; el.style.top = it.y + "%";
+    box.appendChild(el); items.push(it);
+  }
+  if (FINE) addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+  if (RM) return;
+  let t0 = performance.now(), vis = true;
+  new IntersectionObserver(es => vis = es[0].isIntersecting).observe(box);
+  (function loop(t) {
+    if (vis) {
+      const s = (t - t0) / 1000, sy = document.documentElement.scrollTop;
+      items.forEach(it => {
+        const dx = Math.sin(s * it.sp + it.ph) * 12 - mx * 36 * it.d;
+        const dy = Math.cos(s * it.sp * .8 + it.ph) * 16 - my * 26 * it.d - sy * .18 * it.d;
+        it.el.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0) rotate(" + (Math.sin(s * .5 + it.ph) * 12).toFixed(1) + "deg)";
+      });
+    }
+    requestAnimationFrame(loop);
+  })(t0);
+})();
+
+/* paw cursor trail */
+(function () {
+  if (!FINE || RM) return;
+  let last = 0;
+  addEventListener("pointermove", e => {
+    const now = performance.now();
+    if (now - last < 70) return; last = now;
+    const p = document.createElement("i"); p.className = "pawtrail";
+    p.style.left = (e.clientX - 11) + "px"; p.style.top = (e.clientY - 11) + "px";
+    p.style.transform = "rotate(" + (Math.random() * 40 - 20) + "deg)";
+    document.body.appendChild(p); setTimeout(() => p.remove(), 900);
+  }, { passive: true });
+})();
+
+/* click-to-pet + boop hearts */
+(function () {
+  const box = $("#petbox"), hearts = $("#hearts"); if (!box) return;
+  function pet(cx, cy) {
+    box.classList.remove("petting"); void box.offsetWidth; box.classList.add("petting");
+    const r = box.getBoundingClientRect();
+    const x = (cx != null ? cx : r.left + r.width * .55) - r.left;
+    const y = (cy != null ? cy : r.top + r.height * .35) - r.top;
+    for (let i = 0; i < 5; i++) {
+      const h = document.createElement("i"); h.textContent = ["💛", "❤️", "🧡", "✨"][i % 4];
+      h.style.left = x + "px"; h.style.top = y + "px";
+      h.style.setProperty("--hx", (Math.random() * 80 - 40) + "px");
+      h.style.setProperty("--hy", (-40 - Math.random() * 70) + "px");
+      h.style.setProperty("--hr", (Math.random() * 40 - 20) + "deg");
+      hearts.appendChild(h); setTimeout(() => h.remove(), 1100);
+    }
+    sparks(cx != null ? cx : r.left + r.width / 2, cy != null ? cy : r.top + r.height * .4, 10);
+    const hint = box.querySelector(".pet-hint");
+    if (hint) hint.textContent = ["good dog ✨", "boop!", "who's a good Taigan?", "head pats ++", "woof 💛"][Math.floor(Math.random() * 5)];
+  }
+  box.addEventListener("click", e => pet(e.clientX, e.clientY));
+  box.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pet(); } });
+})();
+
+/* circular tile assemble */
+(function () {
+  const grid = $("#mgrid"); if (!grid) return;
+  const N = 6; grid.style.gridTemplateColumns = "repeat(" + N + ",1fr)"; grid.style.gridTemplateRows = "repeat(" + N + ",1fr)";
+  const cells = [];
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const i = document.createElement("i");
+    i.style.backgroundSize = (N * 100) + "% " + (N * 100) + "%";
+    i.style.backgroundPosition = (c / (N - 1) * 100) + "% " + (r / (N - 1) * 100) + "%";
+    i.style.setProperty("--rot", (Math.random() * 40 - 20) + "deg");
+    grid.appendChild(i); cells.push(i);
+  }
+  const order = cells.map((_, i) => i).sort(() => Math.random() - .5);
+  let locked = 0;
+  function sync() {
+    const wrap = grid.closest(".wheel-wrap") || grid;
+    const rect = wrap.getBoundingClientRect();
+    const mid = innerHeight * .55;
+    const dist = mid - (rect.top + rect.height / 2);
+    const p = Math.max(0, Math.min(1, 1 - Math.abs(dist) / (innerHeight * .7)));
+    const target = p >= 0.92 ? cells.length : Math.round(p * cells.length);
+    while (locked < target) { cells[order[locked]].style.transitionDelay = (locked % 8) * 25 + "ms"; locked++; }
+    while (locked > target) { locked--; cells[order[locked]].style.transitionDelay = "0ms"; }
+    grid.classList.toggle("on", locked > 0);
+    cells.forEach((el, i) => { el.style.opacity = order.indexOf(i) < locked ? "1" : "0"; el.style.transform = order.indexOf(i) < locked ? "none" : "scale(.3) rotate(" + el.style.getPropertyValue("--rot") + ")"; });
+  }
+  addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+  sync();
+})();
+
+/* lightbox */
+(function () {
+  const figs = $$("#masonry figure");
+  const lb = $("#lb"), img = $("#lbimg"), cap = $("#lbcap");
+  let idx = 0;
+  function open(i) {
+    idx = i; const f = figs[idx];
+    img.src = $("img", f).src; img.alt = $("img", f).alt;
+    cap.textContent = $("figcaption", f).textContent;
+    lb.hidden = false; document.body.style.overflow = "hidden";
+  }
+  function close() { lb.hidden = true; document.body.style.overflow = ""; }
+  figs.forEach((f, i) => f.addEventListener("click", () => open(i)));
+  $(".lbx").addEventListener("click", close);
+  $(".prev").addEventListener("click", () => open((idx - 1 + figs.length) % figs.length));
+  $(".next").addEventListener("click", () => open((idx + 1) % figs.length));
+  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") open((idx - 1 + figs.length) % figs.length); if (e.key === "ArrowRight") open((idx + 1) % figs.length); });
+})();
+</script>
+</body>
+</html>
