@@ -235,6 +235,45 @@ section,footer{position:relative}
 .alts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .alts a{font:700 12px/1 var(--M);color:var(--ink);text-decoration:underline}
 
+
+/* ===== TOKENOMICS (stacked) + HOW TO BUY ===== */
+.hd.center{text-align:center;margin-left:auto;margin-right:auto}
+.hd.center p{margin-left:auto;margin-right:auto}
+.tkcard{max-width:1040px;margin:36px auto 0;padding:30px 30px 32px;position:relative;overflow:hidden}
+.tkca{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:22px 16px 26px;
+  background:var(--y);border:3px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink)}
+.tklabel{font:700 12px/1 var(--M);letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.tkca .ca{background:var(--white);min-height:64px;padding:8px 8px 8px 16px}
+.tkca .ca code{font-size:clamp(20px,3.2vw,34px);letter-spacing:.02em}
+.tkca .ca .cp{font-size:18px;padding:12px 18px}
+.tkstats{grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.tkstats .stat{position:relative;padding:18px 16px 20px;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--gold);overflow:hidden}
+.tkstats .stat b{font-size:clamp(20px,2.2vw,28px);position:relative;z-index:1}
+.tkstats .stat img{position:absolute;right:-10px;bottom:-10px;width:64px;height:64px;opacity:.22;transform:rotate(-12deg)}
+.tkactions{justify-content:center;margin-top:22px}
+.howto-sec{background:#ffd33a;border-top:3px solid var(--ink)}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 20px;margin-top:48px;counter-reset:s}
+.step2{position:relative;background:var(--card);border:3.5px solid var(--ink);border-radius:22px;padding:46px 20px 22px;
+  box-shadow:6px 6px 0 var(--ink);transition:transform .18s,box-shadow .18s}
+.step2:nth-child(odd){transform:rotate(-1.2deg)}
+.step2:nth-child(even){transform:rotate(1.2deg)}
+.step2:hover{transform:translateY(-6px) rotate(0);box-shadow:9px 10px 0 var(--ink)}
+.step2 .n{position:absolute;top:-26px;left:50%;margin-left:-28px;width:56px;height:56px;border-radius:50%;
+  background:var(--ink);color:var(--y);border:3px solid var(--ink);box-shadow:0 0 0 4px var(--y);
+  display:grid;place-items:center;font:400 30px/1 var(--D)}
+.step2 h4{font:400 28px/1 var(--D);text-transform:uppercase;text-align:center;margin-bottom:10px}
+.step2 p{font-size:14.5px;line-height:1.5;color:var(--ink2);text-align:center}
+.step2 .alts{justify-content:center}
+@media(max-width:900px){
+  .tkstats{grid-template-columns:1fr 1fr}
+  .steps4{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .tkcard{padding:18px}
+  .steps4{grid-template-columns:1fr;gap:40px}
+  .tkca .ca{width:100%;justify-content:center}
+}
+
 /* ===== CHART ===== */
 .chart{background:var(--ink);color:var(--cream);padding:88px 0}
 .chart .hd h2{color:var(--cream)}
@@ -254,6 +293,16 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0;font:700 12px/
 footer .fl a{text-decoration:none;border-bottom:2px solid transparent}
 footer .fl a:hover{border-color:var(--ink)}
 footer .d{font-size:13px;color:var(--ink2);max-width:720px;line-height:1.55}
+
+
+@media(max-width:700px){
+  .stats.tkstats{grid-template-columns:1fr 1fr;gap:10px}
+  .tkstats .stat{padding:14px 12px 14px}
+  .tkstats .stat b{font-size:19px}
+  .tkca .ca{flex-wrap:wrap;justify-content:center;row-gap:8px}
+  .tkactions{display:grid;grid-template-columns:1fr 1fr}
+  .tkactions .btn{width:100%;padding:0 8px;font-size:17px}
+}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:100;background:rgba(10,7,0,.92);display:grid;place-items:center;padding:20px}
@@ -463,44 +512,52 @@ footer .d{font-size:13px;color:var(--ink2);max-width:720px;line-height:1.55}
   </div>
 </section>
 
-<!-- TOKEN -->
+<!-- TOKENOMICS -->
 <section class="sec token" id="token" aria-labelledby="token-h">
   <div class="wrap">
-    <header class="hd rv">
-      <span class="pill">05 · Token</span>
-      <h2 id="token-h" class="boom ink">Fetch the<br>contract</h2>
+    <header class="hd rv center">
+      <span class="pill">05 · Tokenomics</span>
+      <h2 id="token-h" class="boom ink">Tokenomics</h2>
       <p>CA stays <b>0xcomingsoon</b> until the official address is posted here. Chain links update once the chain is set.</p>
     </header>
-    <div class="tgrid">
-      <div class="card rv">
-        <h3>Contract</h3>
+    <div class="card rv tkcard">
+      <div class="tkca">
+        <span class="tklabel">Contract address</span>
         <div class="ca soon" data-copy>
           <small data-cfg="chainName">BNB Chain</small>
           <code data-ca-full>0xcomingsoon</code>
           <button class="cp" type="button" data-copy-label>COPY</button>
         </div>
-        <div class="stats" id="stats">
-          <div class="stat"><small>Ticker</small><b>$AYKANYSH</b></div>
-          <div class="stat"><small>Supply</small><b data-cfg="supplyFmt">1,000,000,000</b></div>
-          <div class="stat"><small>Chain</small><b data-cfg="chainSub">BNB Smart Chain (BSC)</b></div>
-          <div class="stat"><small>DEX</small><b data-cfg="dexName">PancakeSwap</b></div>
-        </div>
-        <div class="actions">
-          <a class="btn y" data-link="buy" href="#token"><span class="lbl">Buy $AYKANYSH</span><em class="chip" data-chip>soon</em></a>
-          <a class="btn cream" data-link="chart" href="#chart"><span class="lbl">Chart</span><em class="chip" data-chip>soon</em></a>
-          <a class="btn cream" data-link="gmgn" href="#token"><span class="lbl">GMGN</span><em class="chip" data-chip>soon</em></a>
-          <a class="btn cream" data-link="explorer" href="#token"><span class="lbl" data-cfg="explorerName">BscScan</span><em class="chip" data-chip>soon</em></a>
-        </div>
       </div>
-      <div class="card rv">
-        <h3>How to buy</h3>
-        <div class="howto">
-          <div class="step"><div class="n">1</div><div><h4>Wallet</h4><p data-step="1">Install MetaMask, Trust Wallet or Binance Wallet and write the recovery phrase down offline. Never share it.</p></div></div>
-          <div class="step"><div class="n">2</div><div><h4>Get gas</h4><p data-step="2">Buy BNB on an exchange and send it to your wallet. Keep a little BNB for gas, and make sure your wallet is on BNB Smart Chain.</p></div></div>
-          <div class="step"><div class="n">3</div><div><h4>Wait for CA</h4><p>When the official contract is posted on this page, copy it from above. Ignore any address from DMs or random replies.</p></div></div>
-          <div class="step"><div class="n">4</div><div><h4>Swap</h4><p data-step="4">Hit Buy and PancakeSwap opens with the token filled in. Check slippage, confirm.</p><div class="alts" id="alts"></div></div></div>
-        </div>
+      <div class="stats tkstats" id="stats">
+        <div class="stat"><img src="icon-paw.svg" alt=""><small>Ticker</small><b>$AYKANYSH</b></div>
+        <div class="stat"><img src="icon-bone.svg" alt=""><small>Supply</small><b data-cfg="supplyFmt">1,000,000,000</b></div>
+        <div class="stat"><img src="icon-tunduk.svg" alt=""><small>Chain</small><b data-cfg="chainSub">BNB Smart Chain (BSC)</b></div>
+        <div class="stat"><img src="icon-moon.svg" alt=""><small>DEX</small><b data-cfg="dexName">PancakeSwap</b></div>
       </div>
+      <div class="actions tkactions">
+        <a class="btn y" data-link="buy" href="#token"><span class="lbl">Buy $AYKANYSH</span><em class="chip" data-chip>soon</em></a>
+        <a class="btn cream" data-link="chart" href="#chart"><span class="lbl">Chart</span><em class="chip" data-chip>soon</em></a>
+        <a class="btn cream" data-link="gmgn" href="#token"><span class="lbl">GMGN</span><em class="chip" data-chip>soon</em></a>
+        <a class="btn cream" data-link="explorer" href="#token"><span class="lbl" data-cfg="explorerName">BscScan</span><em class="chip" data-chip>soon</em></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO BUY -->
+<section class="sec howto-sec" id="howto" aria-labelledby="howto-h">
+  <div class="wrap">
+    <header class="hd rv center">
+      <span class="pill light">06 · How to buy</span>
+      <h2 id="howto-h" class="boom ink">How to buy</h2>
+      <p>Four paw-steps from zero to a bag of $AYKANYSH.</p>
+    </header>
+    <div class="steps4">
+      <div class="step2 rv"><div class="n">1</div><h4>Wallet</h4><p data-step="1">Install MetaMask, Trust Wallet or Binance Wallet and write the recovery phrase down offline. Never share it.</p></div>
+      <div class="step2 rv"><div class="n">2</div><h4>Get gas</h4><p data-step="2">Buy BNB on an exchange and send it to your wallet. Keep a little BNB for gas, and make sure your wallet is on BNB Smart Chain.</p></div>
+      <div class="step2 rv"><div class="n">3</div><h4>Wait for CA</h4><p>When the official contract is posted on this page, copy it from above. Ignore any address from DMs or random replies.</p></div>
+      <div class="step2 rv"><div class="n">4</div><h4>Swap</h4><p data-step="4">Hit Buy and PancakeSwap opens with the token filled in. Check slippage, confirm.</p><div class="alts" id="alts"></div></div>
     </div>
   </div>
 </section>
@@ -509,7 +566,7 @@ footer .d{font-size:13px;color:var(--ink2);max-width:720px;line-height:1.55}
 <section class="sec chart" id="chart" aria-labelledby="chart-h">
   <div class="wrap">
     <header class="hd rv">
-      <span class="pill" style="background:var(--y);color:var(--ink)">06 · Live chart</span>
+      <span class="pill" style="background:var(--y);color:var(--ink)">07 · Live chart</span>
       <h2 id="chart-h" class="boom">Number go<br>woof?</h2>
       <p>DexScreener goes live the moment the official CA is posted.</p>
     </header>
